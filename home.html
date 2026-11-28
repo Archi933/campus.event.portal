@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusEvents | Discover campus events</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html"><i></i>CampusEvents</a>
+        <nav>
+            <a href="#event.html">Events</a>
+            <a href="organizer.html">Organizer</a>
+            <a href="login.html">Login</a>
+            <a class="nav-cta" href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="home-hero">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <span class="eyebrow"><b></b>Live seat counts</span>
+                    <h1>Discover campus<br>events.<br><em>Reserve your seat</em><br>in seconds.</h1>
+                    <p>Fests, workshops, seminars and contests, all in one place. No queues, no paper forms, no
+                        over-booking.</p>
+                    <div class="actions">
+                        <a class="button gradient" href="#events">Explore events</a>
+                        <a class="button outline" href="organizer.html">I am an organizer</a>
+                    </div>
+                    <div class="mini-stats">
+                        <div><strong>40+</strong><small>Events a year</small></div>
+                        <div><strong>2,500</strong><small>Students</small></div>
+                        <div><strong>0</strong><small>Over-bookings</small></div>
+                    </div>
+                </div>
+
+                <div class="hero-art">
+                    <div class="glow"></div>
+                    <article class="floating-event">
+                        <div class="art-block purple"></div>
+                        <b>Hackathon 2026</b>
+                        <small>5 Nov · Main Auditorium</small>
+                        <div class="progress"><i style="width:65%"></i></div>
+                    </article>
+                    <span class="seat-bubble">1 seat left</span>
+                    <span class="confirmed">Confirmed</span>
+                    <article class="ticket-mini">
+                        <b>Your ticket</b>
+                        <p>Event <strong>Hackathon</strong></p>
+                        <p>Name <strong>Rahul S.</strong></p>
+                        <p>ID <strong>REG-K3F9Q2</strong></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="events-section" id="events">
+            <h2>Upcoming events</h2>
+            <p>Pick a category, check the seats left and register in one click.</p>
+            <div class="filters">
+                <button class="filter active" data-filter="All">All</button>
+                <button class="filter" data-filter="Competition">🟣 Competitions</button>
+                <button class="filter" data-filter="Workshop">🟢 Workshops</button>
+                <button class="filter" data-filter="Seminar">🟠 Seminars</button>
+                <button class="filter" data-filter="Fest">🔴 Fests</button>
+            </div>
+            <div class="event-grid" id="eventGrid"></div>
+        </section>
+
+        <section class="portal-band">
+            <div>
+                <h2>Organizing an event?</h2>
+                <p>Create it in a minute, set a seat limit and track every registration.</p>
+            </div>
+            <a class="button white" href="organizer.html">Open organizer dashboard</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><b>CampusEvents</b>
+                <p>Event management and registration for<br> students and organizers.</p>
+            </div>
+            <div><b>Explore</b><a href="event.html">Events</a></div>
+            <div><b>Account</b><a href="login.html">Login</a><a href="register.html">Register</a></div>
+            <div><b>Organizers</b><a href="organizer.html">Dashboard</a><a href="organizer.html">Help</a></div>
+        </div>
+        <div class="copyright">© 2026 Campus Events · Made for CA1 project</div>
+    </footer>
+</body>
+
+</html>

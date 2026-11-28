@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | CampusEvents</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="home.html"><i></i>CampusEvents</a>
+        <nav>
+            <a href="event.html">Events</a>
+            <a href="organizer.html">Organizer</a>
+            <a class="nav-current" href="login.html">Login</a>
+            <a class="nav-cta" href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <main class="auth-wrap">
+        <section class="auth-card">
+            <div class="auth-promo">
+                <h1>Welcome back</h1>
+                <p>Log in to see your registrations and tickets.</p>
+                <ul>
+                    <li>See every event you registered for</li>
+                    <li>Print your tickets anytime</li>
+                    <li>Organizers manage events in one place</li>
+                </ul>
+            </div>
+
+            <form class="auth-form" id="loginForm">
+                <h2>Log in</h2>
+                <p>Choose your role, then enter your details.</p>
+
+                <div class="role-switch">
+                    <button type="button" class="selected">Student</button>
+                    <button type="button">Organizer</button>
+                </div>
+
+                <label>Registration number or email
+                    <input required placeholder="e.g. 12345678">
+                </label>
+
+                <label>Password
+                    <input required type="password" placeholder="Enter your password">
+                </label>
+
+                <div class="form-options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button class="button gradient full">Log in</button>
+                <p class="form-bottom">
+                    New here? <a href="signup.html">Create an account</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <b>CampusEvents</b>
+                <p>Event management and registration for<br> students and organizers.</p>
+            </div>
+            <div><b>Explore</b><a href="event.html">Events</a></div>
+            <div>
+                <b>Account</b>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign up</a>
+            </div>
+            <div><b>Organizers</b><a href="organizer.html">Dashboard</a></div>
+        </div>
+        <div class="copyright">© 2026 Campus Events · Made for CA1 project</div>
+    </footer>
+</body>
+
+</html>

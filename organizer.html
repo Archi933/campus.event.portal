@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Organizer dashboard | CampusEvents</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html"><i></i>CampusEvents</a>
+        <nav>
+            <a href="event.html">Events</a>
+            <a class="nav-current" href="organizer.html">Organizer</a>
+            <a href="login.html">Login</a>
+            <a class="nav-cta" href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <section class="dashboard-heading">
+        <div class="container">
+            <span class="eyebrow"><b></b>Organizer area</span>
+            <h1>Organizer dashboard</h1>
+            <p>Create events and keep track of every registration.</p>
+        </div>
+    </section>
+
+    <main class="container dashboard">
+        <div class="stats-grid">
+            <article><strong id="eventCount">4</strong><span>Events</span></article>
+            <article><strong>142</strong><span>Registrations</span></article>
+            <article><strong>58%</strong><span>Seats filled</span></article>
+            <article><strong>1</strong><span>Full events</span></article>
+        </div>
+        <section class="panel scanner-panel">
+            <h2>Scan a ticket</h2>
+            <p>Start the camera and scan a student's ticket QR code.</p>
+            <button class="button gradient" id="startQrScanner" type="button">
+                Start scanner
+            </button>
+            <div id="qr-reader"></div>
+            <p id="scanResult" role="status"></p>
+        </section>
+
+        <form class="panel add-event" id="eventForm">
+            <h2>Add an event</h2>
+            <p>Set a seat limit and it will close automatically when full.</p>
+
+            <div class="event-fields">
+                <label>Event title
+                    <input required id="eventTitle" placeholder="e.g. Coding Contest">
+                </label>
+
+                <label>Category
+                    <select id="eventCategory">
+                        <option>Competition</option>
+                        <option>Workshop</option>
+                        <option>Seminar</option>
+                        <option>Fest</option>
+                    </select>
+                </label>
+
+                <label>Date
+                    <input required id="eventDate" type="date">
+                </label>
+
+                <label>Venue
+                    <input required id="eventVenue" placeholder="e.g. Seminar Hall">
+                </label>
+
+                <label>Total seats
+                    <input required id="eventSeats" type="number" min="1" placeholder="e.g. 50">
+                </label>
+            </div>
+
+            <button class="button gradient">Add event</button>
+        </form>
+
+        <h2 class="manage-title">Manage events</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>EVENT</th>
+                        <th>DATE</th>
+                        <th>FILLED</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="manageEvents"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><b>CampusEvents</b>
+                <p>Event management and registration for<br> students and organizers.</p>
+            </div>
+            <div><b>Explore</b><a href="event.html">Events</a></div>
+            <div><b>Account</b><a href="login.html">Login</a><a href="signup.html">Sign up</a></div>
+            <div><b>Organizers</b><a href="organizer.html">Dashboard</a></div>
+        </div>
+        <div class="copyright">© 2026 Campus Events · Made for CA1 project</div>
+    </footer>
+</body>
+
+</html>

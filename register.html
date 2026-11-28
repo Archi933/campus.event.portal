@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reserve your seat | CampusEvents</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="home.html"><i></i>CampusEvents</a>
+        <nav>
+            <a href="home.html#events">Events</a>
+            <a href="organizer.html">Organizer</a>
+            <a href="login.html">Login</a>
+            <a class="nav-cta" href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <main class="register-page container">
+        <span class="eyebrow"><b></b>Takes less than a minute</span>
+        <h1>Reserve your seat</h1>
+        <p>Fill in your details and get your ticket instantly.</p>
+
+        <div class="steps">
+            <span>① Choose event</span>
+            <span>② Your details</span>
+            <span>③ Get ticket</span>
+        </div>
+
+        <div class="register-layout">
+            <form class="panel form-stack" id="registrationForm">
+                <h2>Your details</h2>
+                <p>Use the registration number from your ID card.</p>
+
+                <label>Choose event
+                    <select id="regEvent">
+                        <option>Hackathon 2026 · 5 Nov</option>
+                        <option>Cloud Workshop · 10 Nov</option>
+                        <option>AI in Healthcare · 14 Nov</option>
+                    </select>
+                </label>
+
+                <label>Full name
+                    <input id="regName" required placeholder="e.g. Rahul Sharma">
+                </label>
+
+                <label>Registration number
+                    <input id="regNumber" required placeholder="e.g. 12345678">
+                </label>
+
+                <label>Email
+                    <input id="regEmail" type="email" required placeholder="name@college.edu">
+                </label>
+
+                <button class="button gradient full" type="submit">
+                    Confirm registration
+                </button>
+            </form>
+
+            <!-- This ticket preview must stay inside register-layout, after the form. -->
+            <article class="panel ticket-preview" id="ticketPreview">
+                <h2>Your ticket</h2>
+                <p>This is how your confirmation will look.</p>
+
+                <div class="ticket-card" id="ticketCard"></div>
+                <div id="ticketQR"></div>
+                    <div>
+                        <h2 id="ticketEvent">Hackathon 2026</h2>
+                        <span>5 Nov 2026 · Main Auditorium</span>
+                    </div>
+
+                    <dl>
+                        <dt>Name</dt>
+                        <dd id="ticketName">Your name</dd>
+
+                        <dt>Reg. No</dt>
+                        <dd id="ticketNumber">—</dd>
+
+                        <dt>Booking ID</dt>
+                        <dd id="ticketBookingId">Complete registration</dd>
+                        
+                        <dt>Time</dt>
+                        <dd>9:00 AM</dd>
+                    </dl>
+
+                    <span class="success">Confirmed</span>
+                </div>
+                <button class="button outline full no-print" type="button" onclick="window.print()">
+                    Print ticket
+                </button>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <b>CampusEvents</b>
+                <p>Event management and registration for<br> students and organizers.</p>
+            </div>
+            <div><b>Explore</b><a href="home.html#events">Events</a></div>
+            <div>
+                <b>Account</b>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign up</a>
+            </div>
+            <div><b>Organizers</b><a href="organizer.html">Dashboard</a></div>
+        </div>
+        <div class="copyright">© 2026 Campus Events · Made for CA1 project</div>
+    </footer>
+</body>
+
+</html>
