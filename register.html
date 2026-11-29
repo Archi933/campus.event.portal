@@ -8,13 +8,13 @@
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <script src="app.js" defer></script>
-</head>
+</head>o
 
 <body>
     <header class="topbar">
         <a class="brand" href="home.html"><i></i>CampusEvents</a>
         <nav>
-            <a href="home.html#events">Events</a>
+            <a href="event.html">Events</a>
             <a href="organizer.html">Organizer</a>
             <a href="login.html">Login</a>
             <a class="nav-cta" href="register.html">Register</a>
@@ -38,10 +38,8 @@
                 <p>Use the registration number from your ID card.</p>
 
                 <label>Choose event
-                    <select id="regEvent">
-                        <option>Hackathon 2026 · 5 Nov</option>
-                        <option>Cloud Workshop · 10 Nov</option>
-                        <option>AI in Healthcare · 14 Nov</option>
+                    <select id="regEvent" required>
+                        <option value="">Loading events...</option>
                     </select>
                 </label>
 
@@ -67,9 +65,8 @@
                 <h2>Your ticket</h2>
                 <p>This is how your confirmation will look.</p>
 
-                <div class="ticket-card" id="ticketCard"></div>
-                <div id="ticketQR"></div>
-                    <div>
+                <div class="ticket-card" id="ticketCard">
+                    <div class="ticket-heading">
                         <h2 id="ticketEvent">Hackathon 2026</h2>
                         <span>5 Nov 2026 · Main Auditorium</span>
                     </div>
@@ -82,17 +79,22 @@
                         <dd id="ticketNumber">—</dd>
 
                         <dt>Booking ID</dt>
-                        <dd id="ticketBookingId">Complete registration</dd>
-                        
+                        <dd id="ticketBookingId">—</dd>
+
                         <dt>Time</dt>
                         <dd>9:00 AM</dd>
                     </dl>
 
-                    <span class="success">Confirmed</span>
+                    <div class="ticket-bottom">
+                        <span class="success">Confirmed</span>
+                        <div id="ticketQR" aria-label="Ticket QR code"></div>
+                    </div>
                 </div>
-                <button class="button outline full no-print" type="button" onclick="window.print()">
+
+                <button class="button outline full no-print" type="button" onclick="printTicket()">
                     Print ticket
                 </button>
+
             </article>
         </div>
     </main>
@@ -103,7 +105,7 @@
                 <b>CampusEvents</b>
                 <p>Event management and registration for<br> students and organizers.</p>
             </div>
-            <div><b>Explore</b><a href="home.html#events">Events</a></div>
+            <div><b>Explore</b><a href="event.html#events">Events</a></div>
             <div>
                 <b>Account</b>
                 <a href="login.html">Login</a>
@@ -111,7 +113,7 @@
             </div>
             <div><b>Organizers</b><a href="organizer.html">Dashboard</a></div>
         </div>
-        <div class="copyright">© 2026 Campus Events · Made for CA1 project</div>
+        <div class="copyright">© 2026 Campus Events </div>
     </footer>
 </body>
 

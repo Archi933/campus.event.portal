@@ -59,15 +59,16 @@ const saveEvents = events =>
 function eventCard(event) {
     const seatsLeft = Math.max(0, event.seats - event.filled);
     const percentFilled = Math.min(100, event.filled / event.seats * 100);
+    const detailsUrl = `event.html?title=${encodeURIComponent(event.title)}`;
 
     return `
     <article class="event-card" data-category="${event.category}">
-      <a href="event.html" class="event-cover ${event.color || "competition"}">
+      <a href="${detailsUrl}" class="event-cover ${event.color || "competition"}">
         <span>${event.category}</span>
         <time>${event.date}<small>${event.month}</small></time>
       </a>
       <div class="event-info">
-        <h3>${event.title}</h3>
+        <h3><a href="${detailsUrl}">${event.title}</a></h3>
         <p>${event.venue} · ${event.time || "9:00 AM"}</p>
         <div class="progress">
           <i style="width:${percentFilled}%;${seatsLeft === 0 ? "background:#fb414b" : ""}"></i>
@@ -77,12 +78,142 @@ function eventCard(event) {
             ${seatsLeft === 0 ? "Event full" : `${seatsLeft} of ${event.seats} seats left`}
           </span>
           ${seatsLeft
-            ? '<a class="button gradient" href="register.html">Register</a>'
+            ? `<a class="button gradient" href="register.html?event=${encodeURIComponent(event.title)}">Register</a>`
             : '<button class="button" disabled>Closed</button>'
         }
         </div>
       </div>
     </article>`;
+}
+const eventDescriptions = {
+    "Hackathon 2026": {
+        about: "A 24-hour coding contest where teams build a working project around a given theme. Mentors guide each team, and the best projects win cash prizes and certificates.",
+        schedule: [
+            ["9:00 AM", "Check-in and opening talk"],
+            ["10:00 AM", "Problem statements announced, coding begins"],
+            ["6:00 PM", "Mentor round and progress check"],
+            ["Next day", "Final demos and prize ceremony"]
+        ],
+        eligibility: "All B.Tech students",
+        teamSize: "2 to 4 members",
+        deadline: "3 Nov 2026"
+    },
+    "Cloud Workshop": {
+        about: "A hands-on workshop introducing cloud computing, deployment, and practical tools. Bring a laptop and learn by building with guidance from mentors.",
+        schedule: [
+            ["2:00 PM", "Welcome and cloud fundamentals"],
+            ["2:30 PM", "Guided deployment workshop"],
+            ["4:00 PM", "Hands-on project"],
+            ["5:00 PM", "Questions and wrap-up"]
+        ],
+        eligibility: "All college students",
+        teamSize: "Individual registration",
+        deadline: "9 Nov 2026"
+    },
+    "AI in Healthcare": {
+        about: "Explore how artificial intelligence supports healthcare through talks and examples covering responsible use, medical data, and emerging applications.",
+        schedule: [
+            ["11:00 AM", "Opening remarks"],
+            ["11:15 AM", "AI applications in healthcare"],
+            ["12:00 PM", "Case studies and discussion"],
+            ["12:45 PM", "Questions and closing"]
+        ],
+        eligibility: "All college students",
+        teamSize: "Individual registration",
+        deadline: "13 Nov 2026"
+    },
+    "Cultural Fest": {
+        about: "Celebrate campus creativity with performances, music, food, and activities hosted by student clubs.",
+        schedule: [
+            ["5:00 PM", "Gates open"],
+            ["5:30 PM", "Student performances"],
+            ["7:00 PM", "Live music and activities"],
+            ["9:00 PM", "Closing celebration"]
+        ],
+        eligibility: "All college students",
+        teamSize: "Individual registration",
+        deadline: "19 Nov 2026"
+    }
+};
+
+function renderEventDetails() {
+    const titleElement = document.getElementById("detailTitle");
+    if (!titleElement) return;
+
+    const requestedTitle = new URLSearchParams(window.location.search).get("title");
+    const events = getEvents();
+    const event = events.find(item => item.title === requestedTitle) || events[0];
+
+    if (!event) {
+        titleElement.textContent = "No events available";
+        return;
+    }
+
+    const extra = eventDescriptions[event.title] || {
+        about: `${event.title} is a campus ${event.category.toLowerCase()} hosted at ${event.venue}. Check the schedule and reserve a seat while registration is open.`,
+        schedule: [
+            [event.time || "9:00 AM", "Check-in and welcome"],
+            ["Next", "Main event activities"],
+            ["Closing", "Wrap-up and announcements"]
+        ],
+        eligibility: "All college students",
+        teamSize: "Individual registration",
+        deadline: `${event.date} ${event.month} 2026`
+    };
+
+    const seatsLeft = Math.max(0, Number(event.seats) - Number(event.filled));
+    const fillPercent = event.seats
+        ? Math.min(100, event.filled / event.seats * 100)
+        : 0;
+
+    document.title = `${event.title} | CampusEvents`;
+    titleElement.textContent = event.title;
+    document.getElementById("detailCategory").textContent = event.category;
+    document.getElementById("detailDate").textContent = `${event.date} ${event.month} 2026`;
+    document.getElementById("detailTime").textContent = `${event.time || "9:00 AM"} onwards`;
+    document.getElementById("detailVenue").textContent = event.venue;
+    document.getElementById("detailAbout").textContent = extra.about;
+
+    document.getElementById("detailSchedule").innerHTML = extra.schedule
+        .map(([time, item]) => `<b>${time}</b><span>${item}</span>`)
+        .join("");
+
+    document.getElementById("detailEligibility").textContent = extra.eligibility;
+    document.getElementById("detailTeamSize").textContent = extra.teamSize;
+    document.getElementById("detailDeadline").textContent = extra.deadline;
+    document.getElementById("detailContact").textContent =
+        event.contact || "events@college.edu";
+    document.getElementById("detailSeats").textContent = seatsLeft;
+    document.getElementById("detailSeatTotal").textContent =
+        `seat${seatsLeft === 1 ? "" : "s"} left out of ${event.seats}`;
+    document.getElementById("detailProgress").style.width = `${fillPercent}%`;
+
+    const registerLink = document.getElementById("detailRegister");
+    registerLink.href = `register.html?event=${encodeURIComponent(event.title)}`;
+
+    if (seatsLeft === 0) {
+        registerLink.textContent = "Event full";
+        registerLink.classList.add("disabled");
+        registerLink.setAttribute("aria-disabled", "true");
+        registerLink.removeAttribute("href");
+    }
+}
+
+function populateRegistrationEvents() {
+    const select = document.getElementById("regEvent");
+    if (!select) return;
+
+    const events = getEvents();
+
+    select.innerHTML = events.map(event =>
+        `<option value="${event.title}">${event.title} · ${event.date} ${event.month}</option>`
+    ).join("");
+
+    const requestedTitle = new URLSearchParams(window.location.search).get("event");
+
+    if (requestedTitle && events.some(event => event.title === requestedTitle)) {
+        select.value = requestedTitle;
+    }
 }
 
 function renderHome() {
@@ -149,35 +280,10 @@ window.showParticipants = name => {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-      let currentTheme = localStorage.getItem("campusTheme") || "light";
-  document.documentElement.dataset.theme = currentTheme;
-
-  const nav = document.querySelector(".topbar nav");
-
-  if (nav && !document.getElementById("themeToggle")) {
-    const themeButton = document.createElement("button");
-    themeButton.id = "themeToggle";
-    themeButton.className = "theme-toggle";
-    themeButton.type = "button";
-
-    const updateThemeButton = () => {
-      themeButton.textContent =
-        currentTheme === "dark" ? "Light mode" : "Dark mode"; 
-      
-    };
-
-    updateThemeButton();
-    nav.insertBefore(themeButton, nav.querySelector(".nav-cta"));
-
-    themeButton.addEventListener("click", () => {
-      currentTheme = currentTheme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = currentTheme;
-      localStorage.setItem("campusTheme", currentTheme);
-      updateThemeButton();
-    });
-  }
     renderHome();
     renderManage();
+    renderEventDetails();
+    populateRegistrationEvents();
 
     const eventForm = document.getElementById("eventForm");
     if (eventForm) {
@@ -233,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
         registrationForm.addEventListener("submit", event => {
             event.preventDefault();
 
-            const eventTitle = document.getElementById("regEvent").value.split(" · ")[0];
+            const eventTitle = document.getElementById("regEvent").value;
             const events = getEvents();
             const selectedEvent = events.find(item => item.title === eventTitle);
 
@@ -370,3 +476,87 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+window.printTicket = () => {
+    const ticket = document.getElementById("ticketCard");
+    if (!ticket) {
+        alert("Ticket not found.");
+        return;
+    }
+
+    const printableTicket = ticket.cloneNode(true);
+    const qrImage = printableTicket.querySelector("#ticketQR img");
+    const qrCanvas = printableTicket.querySelector("#ticketQR canvas");
+
+    if (qrImage) qrImage.style.display = "block";
+    if (qrCanvas) qrCanvas.style.display = "none";
+
+    const printWindow = window.open("", "campusTicket", "width=700,height=600");
+    if (!printWindow) {
+        alert("Allow pop-ups to print your ticket.");
+        return;
+    }
+
+    printWindow.document.write(`
+    <!doctype html>
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <title>CampusEvents ticket</title>
+        <style>
+          @page { size: A6 portrait; margin: 8mm; }
+          * { box-sizing: border-box; }
+          body { margin: 0; color: #17143f; font: 14px Arial, sans-serif; }
+          .ticket-card {
+            width: 100%;
+            border: 2px dashed #cfc8ff;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            page-break-inside: avoid;
+          }
+          .ticket-heading {
+            padding: 18px;
+            color: #fff;
+            background: linear-gradient(100deg, #624cff, #f15ca6);
+          }
+          .ticket-heading h2 { margin: 0 0 8px; }
+          .ticket-card dl {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 18px;
+            margin: 0;
+          }
+          .ticket-card dt { color: #68719b; }
+          .ticket-card dd { margin: 4px 0 0; font-weight: 700; }
+          .ticket-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-top: 1px dashed #e4e1ff;
+          }
+          .success {
+            margin: 0;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #cef7e6;
+            color: #008865;
+            font-weight: 700;
+          }
+          #ticketQR img { display: block !important; width: 90px; height: 90px; }
+          #ticketQR canvas { display: none !important; }
+        </style>
+      </head>
+      <body>
+        ${printableTicket.outerHTML}
+        <script>
+          window.onload = () => setTimeout(() => window.print(), 250);
+          window.onafterprint = () => window.close();
+        <\/script>
+      </body>
+    </html>
+  `);
+
+    printWindow.document.close();
+};

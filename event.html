@@ -11,7 +11,7 @@
 
 <body>
     <header class="topbar">
-        <a class="brand" href="home.html"><i></i>CampusEvents</a>
+        <a class="brand" href="index.html"><i></i>CampusEvents</a>
         <nav>
             <a href="event.html">Events</a>
             <a href="organizer.html">Organizer</a>
@@ -22,14 +22,15 @@
 
     <section class="detail-hero">
         <div class="container">
-            <a href="home.html#events" class="back">← Back to events</a>
-            <span class="tag">Competition</span>
-            <h1>Hackathon 2026</h1>
+            <a href="index.html#events" class="back">← Back to events</a>
+            <span class="tag" id="detailCategory">Competition</span>
+            <h1 id="detailTitle">Hackathon 2026</h1>
             <div class="pills">
-                <span>5 Nov 2026</span>
-                <span>9:00 AM onwards</span>
-                <span>Main Auditorium</span>
+                <span id="detailDate">5 Nov 2026</span>
+                <span id="detailTime">9:00 AM onwards</span>
+                <span id="detailVenue">Main Auditorium</span>
             </div>
+        </div>
         </div>
     </section>
 
@@ -37,13 +38,14 @@
         <div>
             <article class="panel">
                 <h2>About this event</h2>
-                <p>A 24-hour coding contest where teams build a working project around a given theme. Mentors guide each
+                <p id="detailAbout">A 24-hour coding contest where teams build a working project around a given theme.
+                    Mentors guide each
                     team, and the best projects win cash prizes and certificates.</p>
             </article>
 
             <article class="panel">
                 <h2>Schedule</h2>
-                <div class="schedule">
+                <div class="schedule" id="detailSchedule">
                     <b>9:00 AM</b><span>Check-in and opening talk</span>
                     <b>10:00 AM</b><span>Problem statements announced, coding begins</span>
                     <b>6:00 PM</b><span>Mentor round and progress check</span>
@@ -54,20 +56,19 @@
             <article class="panel">
                 <h2>Details</h2>
                 <div class="detail-grid">
-                    <div>Eligibility<strong>All B.Tech students</strong></div>
-                    <div>Team size<strong>2 to 4 members</strong></div>
-                    <div>Registration deadline<strong>3 Nov 2026</strong></div>
-                    <div>Contact<strong>events@college.edu</strong></div>
+                    <div>Eligibility<strong id="detailEligibility">All B.Tech students</strong></div>
+                    <div>Team size<strong id="detailTeamSize">2 to 4 members</strong></div>
+                    <div>Registration deadline<strong id="detailDeadline">3 Nov 2026</strong></div>
+                    <div>Contact<strong id="detailContact">events@college.edu</strong></div>
                 </div>
             </article>
         </div>
 
         <aside class="panel seat-panel">
-            <strong class="seat-number">1</strong>
-            <p>seat left out of 3</p>
-            <div class="progress"><i style="width:66%"></i></div>
-            <a class="button gradient full" href="register.html">Register now</a>
-            <small>Free entry · Ticket after registering</small>
+            <strong class="seat-number" id="detailSeats">1</strong>
+            <p id="detailSeatTotal">seat left out of 3</p>
+            <div class="progress"><i id="detailProgress" style="width:66%"></i></div>
+            <a class="button gradient full" id="detailRegister" href="register.html">Register now</a>
         </aside>
     </main>
 
@@ -76,11 +77,11 @@
             <div><b>CampusEvents</b>
                 <p>Event management and registration for<br> students and organizers.</p>
             </div>
-            <div><b>Explore</b><a href="event.html">Events</a></div>
+            <div><b>Explore</b><a href="index.html#events">Events</a></div>
             <div><b>Account</b><a href="login.html">Login</a><a href="signup.html">Sign up</a></div>
             <div><b>Organizers</b><a href="organizer.html">Dashboard</a><a href="organizer.html">Help</a></div>
         </div>
-        <div class="copyright">© 2026 Campus Events · Made for CA1 project</div>
+        <div class="copyright">© 2026 Campus Events</div>
     </footer>
 </body>
 

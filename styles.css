@@ -1198,112 +1198,133 @@ td button {
     .register-layout {
         grid-template-columns: 1fr;
     }
-.ticket-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px dashed var(--line);
-  padding: 16px 20px;
-}
 
-#ticketQR {
-  min-width: 100px;
-  min-height: 100px;
-  display: grid;
-  place-items: center;
-}
+    .ticket-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px dashed var(--line);
+        padding: 16px 20px;
+    }
 
-#ticketQR img,
-#ticketQR canvas {
-  display: block;
-  max-width: 100%;
-}
+    #ticketQR {
+        min-width: 100px;
+        min-height: 100px;
+        display: grid;
+        place-items: center;
+    }
 
-.scanner-panel {
-  margin-top: 24px;
-}
+    #ticketQR img,
+    #ticketQR canvas {
+        display: block;
+        max-width: 100%;
+    }
 
-#qr-reader {
-  width: min(100%, 420px);
-  margin-top: 18px;
-}
+    .scanner-panel {
+        margin-top: 24px;
+    }
 
-#scanResult {
-  font-weight: 700;
-}
+    #qr-reader {
+        width: min(100%, 420px);
+        margin-top: 18px;
+    }
 
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 15mm;
-  }
+    #scanResult {
+        font-weight: 700;
+    }
 
-  body * {
-    visibility: hidden !important;
-  }
+    @media print {
+        @page {
+            size: A4 portrait;
+            margin: 15mm;
+        }
 
-  #ticketPreview,
-  #ticketPreview * {
-    visibility: visible !important;
-  }
+        body * {
+            visibility: hidden !important;
+        }
 
-  #ticketPreview {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    margin: 0;
-    box-shadow: none;
-  }
+        #ticketPreview,
+        #ticketPreview * {
+            visibility: visible !important;
+        }
 
-  #ticketPreview .no-print {
-    display: none !important;
-  }
-}
-.theme-toggle {
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: #f0edff;
-  color: #624cff;
-  padding: 10px 14px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
+        #ticketPreview {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            margin: 0;
+            box-shadow: none;
+        }
 
-.theme-toggle:hover {
-  background: #e7e2ff;
-}
+        #ticketPreview .no-print {
+            display: none !important;
+        }
+    }
 
-html[data-theme="dark"] .theme-toggle {
-  background: #29254f;
-  color: #d6ccff;
-  border-color: #39345f;
-}
+    .theme-toggle {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: #f0edff;
+        color: #624cff;
+        padding: 10px 14px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
 
-html[data-theme="dark"] .theme-toggle:hover {
-  background: #35305f;
-}
+    .theme-toggle:hover {
+        background: #e7e2ff;
+    }
 
-@media (max-width: 540px) {
-  .theme-toggle {
-    padding: 7px 10px;
-    font-size: 12px;
-  }
-}
-html[data-theme="dark"] body {
-  background: #121129 !important;
-  color: #f5f3ff !important;
-}
+    html[data-theme="dark"] .theme-toggle {
+        background: #29254f;
+        color: #d6ccff;
+        border-color: #39345f;
+    }
 
-html[data-theme="dark"] .topbar,
-html[data-theme="dark"] .panel,
-html[data-theme="dark"] .event-card,
-html[data-theme="dark"] .stats-grid article {
-  background: #1c1940 !important;
-  color: #f5f3ff !important;
-  border-color: #39345f !important;
+    html[data-theme="dark"] .theme-toggle:hover {
+        background: #35305f;
+    }
+
+    @media (max-width: 540px) {
+        .theme-toggle {
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+    }
+
+    html[data-theme="dark"] body {
+        background: #121129 !important;
+        color: #f5f3ff !important;
+    }
+
+    html[data-theme="dark"] .topbar,
+    html[data-theme="dark"] .panel,
+    html[data-theme="dark"] .event-card,
+    html[data-theme="dark"] .stats-grid article {
+        background: #1c1940 !important;
+        color: #f5f3ff !important;
+        border-color: #39345f !important;
+    }
+
+    #ticketQR {
+        width: 100px;
+        height: 100px;
+        display: grid;
+        place-items: center;
+        padding: 6px;
+        background: #fff;
+        border-radius: 8px;
+    }
+
+    #ticketQR img,
+    #ticketQR canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
 }
